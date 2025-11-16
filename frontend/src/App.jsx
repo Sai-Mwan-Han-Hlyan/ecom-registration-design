@@ -1,36 +1,62 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  NavLink,
+} from "react-router-dom";
 import GeneralUserRegistration from "./pages/GeneralUserRegistration";
 import StudentRegistration from "./pages/StudentRegistration";
 import StoreRegistration from "./pages/StoreRegistration";
 
-function App() {
+export default function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-gray-100 flex flex-col items-center p-6">
-        <h1 className="text-3xl font-bold mb-6">E-Commerce Book System</h1>
-
-        {/* Navigation Links */}
-        <div className="flex gap-4 mb-6">
-          <Link
-            to="/general"
-            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-          >
-            General User
-          </Link>
-          <Link
-            to="/student"
-            className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
-          >
-            Student
-          </Link>
-          <Link
-            to="/store"
-            className="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700"
-          >
-            Store / Business
-          </Link>
-        </div>
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50">
+        {/* Navbar */}
+        <nav className="bg-white shadow-md py-4 px-8 flex justify-between items-center sticky top-0 z-50">
+          <h1 className="text-2xl font-bold text-gray-800">
+            E-Commerce Book System
+          </h1>
+          <div className="flex space-x-4">
+            <NavLink
+              to="/general"
+              className={({ isActive }) =>
+                `px-4 py-2 rounded-lg font-medium transition ${
+                  isActive
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`
+              }
+            >
+              General User
+            </NavLink>
+            <NavLink
+              to="/student"
+              className={({ isActive }) =>
+                `px-4 py-2 rounded-lg font-medium transition ${
+                  isActive
+                    ? "bg-green-600 text-white"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`
+              }
+            >
+              Student
+            </NavLink>
+            <NavLink
+              to="/store"
+              className={({ isActive }) =>
+                `px-4 py-2 rounded-lg font-medium transition ${
+                  isActive
+                    ? "bg-purple-600 text-white"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`
+              }
+            >
+              Store / Business
+            </NavLink>
+          </div>
+        </nav>
 
         {/* Routes */}
         <Routes>
@@ -40,8 +66,8 @@ function App() {
           <Route
             path="/"
             element={
-              <div className="text-gray-600 text-center">
-                Please select a registration type above.
+              <div className="flex items-center justify-center h-[80vh] text-gray-500 text-lg">
+                Select a registration type from the navbar above.
               </div>
             }
           />
@@ -50,5 +76,3 @@ function App() {
     </Router>
   );
 }
-
-export default App;
